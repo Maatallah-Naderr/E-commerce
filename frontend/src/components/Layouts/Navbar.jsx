@@ -22,14 +22,24 @@ export default function Navbar() {
           <li>
             <button className="btn-logout" onClick={logout}>
               {" "}
-              <NavLink to="/login">Logout</NavLink>
+          Logout
             </button>
             {user?.role ==="admin"&& <NavLink to= "/dashboard"> Dashboard</NavLink>}
           </li>
         ) : (
+          <>
           <li>
             <NavLink to="/register">Sign up</NavLink>
           </li>
+          <li>
+            <NavLink to="/login">Login</NavLink>
+          </li>
+          
+          
+          </>
+          
+      
+     
         )}
       </ul>
 

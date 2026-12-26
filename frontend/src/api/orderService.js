@@ -8,3 +8,7 @@ export const updateOrder =async(id ,status)=>{
     const {data}= await API.patch(`/order/${id}/status`,{status})
     return data
 }
+export const confirmOrder =async()=>{
+    const {data}= await API.post("/order/confirm");
+    return data ;
+}

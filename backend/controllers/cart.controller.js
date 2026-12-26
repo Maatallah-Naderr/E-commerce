@@ -21,7 +21,7 @@ const addToCart = async (req, res) => {
     let cart = await Cart.findOne({ user: userId });
     if (!cart) {
       cart = new Cart({ user: userId });
-      cart.save();
+      await cart.save();
     }
     let cartItem = await CartItem.findOne({
       cart: cart._id,

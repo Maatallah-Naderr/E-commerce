@@ -13,6 +13,7 @@ const confirmOrder = async (req, res) => {
   try {
     const userId = req.user._id;
     const cart = await Cart.findOne({ user: userId });
+
     if (!cart) {
       return res
         .status(404)
@@ -21,7 +22,7 @@ const confirmOrder = async (req, res) => {
     const cartItems = await cartItem
       .find({ cart: cart._id })
       .populate("product");
-    console.log(cartItems);
+    
     if (!cartItems) {
       return res.status(404).json({ message: "cart not found " });
     }
@@ -80,13 +81,13 @@ const getMyOrders = async (req, res) => {
 const getOneOrder = async (req, res) => {
   try {
     const orderId = req.params.id;
-    const order = await Order.findById({ orderId });
+    const order = await Order.findById(orderId);
     if (!order) {
       return res.status(404).json({
         message: "order not found ",
       });
     }
-    if (order.user.toString() !== req.user.toString()) {
+    if (order.user.toString() !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,
         message: "access denied ",
