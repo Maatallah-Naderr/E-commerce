@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 import { CartContext } from "../../Context/CartContext";
 import { AuthContext } from "../../Context/AuthContext";
@@ -19,6 +19,10 @@ export default function Navbar() {
           <NavLink to="/categories">Categories</NavLink>
         </li>
         {isAuthenticated ? (
+          <>
+           <li>
+            <Link to="/Order" >Orders</Link>
+          </li>
           <li>
             <button className="btn-logout" onClick={logout}>
               {" "}
@@ -26,6 +30,9 @@ export default function Navbar() {
             </button>
             {user?.role ==="admin"&& <NavLink to= "/dashboard"> Dashboard</NavLink>}
           </li>
+         
+          </>
+          
         ) : (
           <>
           <li>

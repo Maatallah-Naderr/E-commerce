@@ -12,3 +12,7 @@ export const confirmOrder =async()=>{
     const {data}= await API.post("/order/confirm");
     return data ;
 }
+export async  function getMyOrder(){
+  const {data}= await API.get("/order/getMyOrder");
+  return data   
+}
