@@ -19,28 +19,45 @@ function UserOrder() {
   useEffect(() => {
     getMyOrders();
   }, []);
+  if (loading) return <p> please wait ...</p>;
   return (
     <div>
- <h2>My orders </h2>;
- <h3> nombre of my order is : {orders.length} </h3>
-{
-orders.map((order)=>(
-<div key={order._id}>
-    <h3>
-        order id : {order._id }
-    </h3>
+      <h2>My orders </h2> 
+      <h3>nombre of my order is :</h3>
+      {orders.length === 0 ? (
+        <p>you haven't a command </p>
+      ) : (
+        <p> you have a {orders.length} commande(s)</p>
+      )}{" "}
+      <table>
+        <thead>
+          <tr>
+            <th>orderId</th>
+            <th>Producs</th>
+            <th>Total Price </th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {orders.map((order) => (
+            <tr key={order._id}>
+              <td>{order._id}</td>
 
-</div>
-
-))
-
-
-}
-
-
-
+              <td>
+                {order.items?.map((item) => (
+                  <div key={item._id}>
+                    {item.product.name}
+                    {item.price} - quantity :{item.quantity}
+                  </div>
+                ))}
+              </td>
+              <td>{order.totalPrice}DT</td>
+              <td>{new Date(order.createdAt).toLocaleDateString()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
-
-  )
+  );
 }
 export default UserOrder;
